@@ -1,6 +1,6 @@
-# iPECS 실시간 통번역 & 회의 요약 데모
+# Real-time Translation & Meeting Summarization Demo
 
-iPECS 팀을 위한 Google Cloud Platform (GCP) 기반의 실시간 통번역 및 회의 요약 데모 프로젝트입니다.
+Google Cloud Platform (GCP) 기반의 실시간 통번역 및 회의 요약 데모 프로젝트입니다.
 
 ## 주요 기능
 
@@ -10,7 +10,34 @@ iPECS 팀을 위한 Google Cloud Platform (GCP) 기반의 실시간 통번역 �
     *   트랜스크립트를 `meeting_note_YYYYMMDD_HHMMSS.txt` 파일로 자동 저장
 2.  **회의 요약 (Meeting Summarization)**
     *   저장된 트랜스크립트 파일을 선택하여 요약
-    *   Gemini 1.5/2.5 Flash 모델을 사용하여 요약, 주요 결정 사항, 조치 사항 추출
+    *   Gemini 2.5 Flash 모델을 사용하여 요약, 주요 결정 사항, 조치 사항 추출
+
+## 기술 스택
+
+*   **Language**: Python 3.12
+*   **GCP Services**:
+    *   **Cloud Speech-to-Text API**: Chirp 3 모델 (Speech-to-Text V2)
+    *   **Cloud Translation API**: Text Translation V2
+    *   **Vertex AI API**: Gemini 2.5 Flash
+*   **Libraries**:
+    *   `google-cloud-speech`
+    *   `google-cloud-translate`
+    *   `google-cloud-aiplatform`
+    *   `pyaudio` (Microphone input)
+
+## 프로젝트 구조
+
+```text
+.
+├── streaming_translate.py  # 실시간 통번역 및 파일 저장
+├── summarize_meeting.py    # 회의 요약 (Gemini 2.5 Flash)
+├── translate_text.py       # 텍스트 번역 모듈
+├── speech_to_text.py       # 음성 인식 모듈 (Chirp 3)
+├── demo.py                 # 전체 기능 데모
+├── requirements.txt        # 의존성 패키지
+├── .env.example            # 환경 변수 예시
+└── README.md               # 프로젝트 설명서
+```
 
 ## 설치 및 설정
 
@@ -54,11 +81,4 @@ python streaming_translate.py
 python summarize_meeting.py
 ```
 *   목록에서 요약할 트랜스크립트 파일 번호를 입력하세요.
-*   Gemini 모델이 요약 결과를 제공합니다.
-
-## 프로젝트 구조
-*   `streaming_translate.py`: 실시간 통번역 및 파일 저장
-*   `summarize_meeting.py`: 회의 요약 (Gemini)
-*   `translate_text.py`: 텍스트 번역 모듈
-*   `speech_to_text.py`: 음성 인식 모듈 (Chirp 3)
-*   `demo.py`: 전체 기능 데모
+*   Gemini 2.5 Flash 모델이 요약 결과를 제공합니다.
