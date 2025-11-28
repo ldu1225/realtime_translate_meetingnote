@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+meeting_note_*.txt
+output.txt
+output_streaming.txt
+credentials.json
